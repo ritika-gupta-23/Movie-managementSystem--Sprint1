@@ -16,7 +16,7 @@ Search movies by genre.
 Handle invalid movie ID using custom exception.
 Handle duplicate movie ID.
 Handle invalid ticket price.
-Use a menu-driven application with Scanne*/
+Use a menu-driven application with Scanner*/
 
 
 import java.util.HashMap;
