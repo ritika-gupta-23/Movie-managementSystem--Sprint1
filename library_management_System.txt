@@ -1,0 +1,230 @@
+import java.util.Scanner;
+
+class Book {
+
+    private int bookId;
+    private String bookName;
+    private String authorName;
+    private double price;
+    private boolean available;
+
+    // Parameterized Constructor
+    Book(int bookId, String bookName,
+         String authorName, double price) {
+
+        this.bookId = bookId;
+        this.bookName = bookName;
+        this.authorName = authorName;
+        this.price = price;
+        this.available = true;
+    }
+
+    // Getter methods
+    public int getBookId() {
+        return bookId;
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    // Display Book Details
+    public void displayBook() {
+
+        System.out.println("Book ID: " + bookId);
+        System.out.println("Book Name: " + bookName);
+        System.out.println("Author: " + authorName);
+        System.out.println("Price: " + price);
+
+        if (available) {
+            System.out.println("Status: Available");
+        } else {
+            System.out.println("Status: Issued");
+        }
+
+        System.out.println("----------------------");
+    }
+
+    // Issue Book
+    public void issueBook() {
+
+        if (available) {
+            available = false;
+            System.out.println("Book Issued Successfully!");
+        } else {
+            System.out.println("Book is already issued!");
+        }
+    }
+
+    // Return Book
+    public void returnBook() {
+
+        if (!available) {
+            available = true;
+            System.out.println("Book Returned Successfully!");
+        } else {
+            System.out.println("Book is already available!");
+        }
+    }
+}
+
+public class LibraryManagement {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static Book books[] = new Book[100];
+
+    static int count = 0;
+
+    // Add Book
+    static void addBook() {
+
+        System.out.print("Enter Book ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        // Check duplicate ID
+        if (searchBookById(id) != null) {
+            System.out.println("Book ID already exists!");
+            return;
+        }
+
+        System.out.print("Enter Book Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Author Name: ");
+        String author = sc.nextLine();
+
+        System.out.print("Enter Price: ");
+        double price = sc.nextDouble();
+
+        books[count] = new Book(id, name, author, price);
+        count++;
+
+        System.out.println("Book Added Successfully!");
+    }
+
+    // Search Book
+    static Book searchBookById(int id) {
+
+        for (int i = 0; i < count; i++) {
+
+            if (books[i].getBookId() == id) {
+                return books[i];
+            }
+        }
+
+        return null;
+    }
+
+    static void searchBook() {
+
+        System.out.print("Enter Book ID: ");
+        int id = sc.nextInt();
+
+        Book b = searchBookById(id);
+
+        if (b != null) {
+            b.displayBook();
+        } else {
+            System.out.println("Book Not Found!");
+        }
+    }
+
+    // Display All Books
+    static void displayBooks() {
+
+        if (count == 0) {
+            System.out.println("No Books Available!");
+            return;
+        }
+
+        for (int i = 0; i < count; i++) {
+            books[i].displayBook();
+        }
+    }
+
+    // Issue Book
+    static void issueBook() {
+
+        System.out.print("Enter Book ID: ");
+        int id = sc.nextInt();
+
+        Book b = searchBookById(id);
+
+        if (b != null) {
+            b.issueBook();
+        } else {
+            System.out.println("Book Not Found!");
+        }
+    }
+
+    // Return Book
+    static void returnBook() {
+
+        System.out.print("Enter Book ID: ");
+        int id = sc.nextInt();
+
+        Book b = searchBookById(id);
+
+        if (b != null) {
+            b.returnBook();
+        } else {
+            System.out.println("Book Not Found!");
+        }
+    }
+
+    // Main Method
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n===== LIBRARY MANAGEMENT SYSTEM =====");
+
+            System.out.println("1. Add Book");
+            System.out.println("2. Display Books");
+            System.out.println("3. Search Book");
+            System.out.println("4. Issue Book");
+            System.out.println("5. Return Book");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Your Choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    addBook();
+                    break;
+
+                case 2:
+                    displayBooks();
+                    break;
+
+                case 3:
+                    searchBook();
+                    break;
+
+                case 4:
+                    issueBook();
+                    break;
+
+                case 5:
+                    returnBook();
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+
+        } while (choice != 6);
+
+        sc.close();
+    }
+}
